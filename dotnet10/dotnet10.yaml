@@ -22,5 +22,19 @@ capabilities:
     config:
       install:
         - command: |
+            set -eu
+
+            apt-get update
+
+            apt-get install -y --no-install-recommends \
+              libicu-dev \
+              libgssapi-krb5-2 \
+              ca-certificates \
+              libstdc++6 \
+              tzdata
+
             ln -sf /usr/share/dotnet/dotnet /usr/local/bin/dotnet
+
+            dotnet --info
+
           user: "0"
